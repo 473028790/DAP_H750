@@ -21,7 +21,96 @@
 #include "sdmmc.h"
 
 /* USER CODE BEGIN 0 */
+#ifndef SDMMC_BENCH_ENABLE
+#define SDMMC_BENCH_ENABLE 0
+#endif
 
+static uint8_t sdmmc_test_buffer[32 * 1024] __attribute__((section(".noncacheable"), aligned(32)));
+
+static uint32_t sd_elapsed_ms(uint32_t start_tick)
+{
+  return HAL_GetTick() - start_tick;
+}
+
+static uint32_t sd_kbytes_per_sec(uint32_t sector_count, uint32_t elapsed_ms)
+{
+  if (elapsed_ms == 0U) {
+    return 0U;
+  }
+
+  return (sector_count * 512U) / elapsed_ms;
+}
+
+static uint32_t sd_mbytes_per_sec_x100(uint32_t sector_count, uint32_t elapsed_ms)
+{
+  if (elapsed_ms == 0U) {
+    return 0U;
+  }
+
+  return (sector_count * 51200U) / (1024U * elapsed_ms);
+}
+
+void SDMMC1_RunBench(uint32_t start_sector, uint32_t sector_count)
+{
+#if SDMMC_BENCH_ENABLE
+  uint32_t start_tick;
+  uint32_t elapsed_ms;
+  HAL_StatusTypeDef status;
+
+  if ((sector_count == 0U) || ((sector_count * 512U) > sizeof(sdmmc_test_buffer))) {
+    printf("SD bench invalid sector_count=%lu\r\n", sector_count);
+    return;
+  }
+
+  status = HAL_SD_ConfigWideBusOperation(&hsd1, SDMMC_BUS_WIDE_4B);
+  printf("SD wide bus config: %s\r\n", (status == HAL_OK) ? "OK" : "FAIL");
+  printf("SD init: BusWide=%lu ClockDiv=%lu HFC=%lu Error=0x%08lx\r\n",
+         (uint32_t)hsd1.Init.BusWide,
+         (uint32_t)hsd1.Init.ClockDiv,
+         (uint32_t)hsd1.Init.HardwareFlowControl,
+         hsd1.ErrorCode);
+  if (status != HAL_OK) {
+    return;
+  }
+
+  memset(sdmmc_test_buffer, 0xA5, sector_count * 512U);
+
+  start_tick = HAL_GetTick();
+  status = HAL_SD_ReadBlocks(&hsd1, sdmmc_test_buffer, start_sector, sector_count, 2000U);
+  if (status != HAL_OK) {
+    printf("SD poll read fail, err=0x%08lx\r\n", hsd1.ErrorCode);
+    return;
+  }
+  while (HAL_SD_GetCardState(&hsd1) != HAL_SD_CARD_TRANSFER) {}
+  elapsed_ms = sd_elapsed_ms(start_tick);
+  printf("SD poll read : %lu sectors, %lu ms, %lu KB/s, %lu.%02lu MB/s\r\n",
+         sector_count,
+         elapsed_ms,
+         sd_kbytes_per_sec(sector_count, elapsed_ms),
+         sd_mbytes_per_sec_x100(sector_count, elapsed_ms) / 100U,
+         sd_mbytes_per_sec_x100(sector_count, elapsed_ms) % 100U);
+
+  memset(sdmmc_test_buffer, 0x5A, sector_count * 512U);
+
+  start_tick = HAL_GetTick();
+  status = HAL_SD_WriteBlocks(&hsd1, sdmmc_test_buffer, start_sector, sector_count, 2000U);
+  if (status != HAL_OK) {
+    printf("SD poll write fail, err=0x%08lx\r\n", hsd1.ErrorCode);
+    return;
+  }
+  while (HAL_SD_GetCardState(&hsd1) != HAL_SD_CARD_TRANSFER) {}
+  elapsed_ms = sd_elapsed_ms(start_tick);
+  printf("SD poll write: %lu sectors, %lu ms, %lu KB/s, %lu.%02lu MB/s\r\n",
+         sector_count,
+         elapsed_ms,
+         sd_kbytes_per_sec(sector_count, elapsed_ms),
+         sd_mbytes_per_sec_x100(sector_count, elapsed_ms) / 100U,
+         sd_mbytes_per_sec_x100(sector_count, elapsed_ms) % 100U);
+#else
+  (void)start_sector;
+  (void)sector_count;
+#endif
+}
 /* USER CODE END 0 */
 
 SD_HandleTypeDef hsd1;

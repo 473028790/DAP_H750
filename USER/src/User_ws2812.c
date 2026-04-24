@@ -2,7 +2,7 @@
 
 // 使用 MDK/Keil 的语法将结构体放在 DTCM 区
 // SRAM1 地址起始通常为 0x30000000
-WS28xx_TypeStruct WS28xx __attribute__((section(".ARM.__at_0x30000000")));
+WS28xx_TypeStruct WS28xx;
 
 // === 核心修改 1: show 函数增加 Cache 清理 ===
 void __show()

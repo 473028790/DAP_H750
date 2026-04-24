@@ -91,8 +91,9 @@ extern TIM_HandleTypeDef htim2;
 static HAL_SD_CardCIDTypeDef sd_card_cid_struct = {0};
 int fputc(int ch, FILE *f)
 {
+    uint8_t c = (uint8_t)ch;
     (void)f;
-    /* Disable UART1 printf retarget to avoid conflict with CDC1 <-> USART1 bridge. */
+    HAL_UART_Transmit(&huart1, &c, 1, HAL_MAX_DELAY);
     return ch;
 }
 
@@ -186,6 +187,11 @@ int main(void)
  
   HAL_SD_GetCardInfo(&hsd1, &g_sd_card_info_struct);
   HAL_SD_GetCardCID(&hsd1, &sd_card_cid_struct);
+#if SDMMC_BENCH_ENABLE
+  printf("\r\nSD bench start\r\n");
+  SDMMC1_RunBench(4096, 64);
+  printf("SD bench end\r\n");
+#endif
 
   uint32_t Ret= HAL_RTCEx_BKUPRead(&hrtc,RTC_BKP_DR1);
   HAL_RTC_GetDate(&hrtc, &RTC_Date, RTC_FORMAT_BIN);

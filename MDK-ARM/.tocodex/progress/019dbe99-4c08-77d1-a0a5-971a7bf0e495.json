@@ -2,31 +2,26 @@
   "taskId": "019dbe99-4c08-77d1-a0a5-971a7bf0e495",
   "todos": [
     {
-      "id": "e7e8116e7000846120259763fc109fe8",
-      "content": "定位 `sd_init()` 与 `MX_SDMMC1_SD_Init()` 的调用点和封装关系",
+      "id": "a9a15c36f6cf83588d12794b03e13904",
+      "content": "整理当前 bench/串口调试代码，改成可开关的测速入口",
       "status": "completed"
     },
     {
-      "id": "c85c8c4b3b5ebe22cc9dbdd05951971c",
-      "content": "识别自定义 SD 驱动/封装文件与 HAL 驱动边界",
+      "id": "24c7433c8429701de5e3a59ac63824bc",
+      "content": "保留 USART1 日志能力但避免默认上电总是跑 bench",
       "status": "completed"
     },
     {
-      "id": "6d232f00e4ec1ce7dafbf742a49d0e32",
-      "content": "统一初始化路径到 HAL `MX_SDMMC1_SD_Init()`",
-      "status": "completed"
+      "id": "8c50855ef4c3fab3d08578dfe05dceec",
+      "content": "在稳定基线上微调 MSC 读路径",
+      "status": "in_progress"
     },
     {
-      "id": "899486acec88b8e32ac0700c22771da0",
-      "content": "统一后续 SD 调用到 HAL/基于 `hsd1` 的实现",
-      "status": "completed"
-    },
-    {
-      "id": "03ec7167a190ea08c34dbce602dbd086",
-      "content": "静态检查受影响调用链并总结修改内容",
-      "status": "completed"
+      "id": "209aabdfc48f3c969866b6526a355369",
+      "content": "总结最终建议与后续可选项",
+      "status": "pending"
     }
   ],
-  "lastUpdated": 1777022439541,
+  "lastUpdated": 1777085463019,
   "status": "active"
 }

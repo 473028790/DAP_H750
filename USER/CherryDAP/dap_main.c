@@ -1017,7 +1017,6 @@ static int msc_write_sync(uint32_t sector, uint8_t *buffer, uint32_t length)
 static int msc_read_dma(uint32_t sector, uint8_t *buffer, uint32_t length)
 {
     uint32_t num_of_blocks = length / BLOCK_SIZE;
-    uint32_t start = HAL_GetTick();
     uint8_t *read_target = buffer;
     uint8_t use_staging_buffer = 0U;
 
@@ -1034,28 +1033,7 @@ static int msc_read_dma(uint32_t sector, uint8_t *buffer, uint32_t length)
         return -1;
     }
 
-    hsd1.ErrorCode = HAL_SD_ERROR_NONE;
-    g_msc_write_state.read_dma_active = 1U;
-    if (HAL_SD_ReadBlocks_DMA(&hsd1, read_target, sector, num_of_blocks) != HAL_OK) {
-        g_msc_write_state.read_dma_active = 0U;
-        return -1;
-    }
-
-    while (HAL_SD_GetState(&hsd1) != HAL_SD_STATE_READY) {
-        if ((HAL_GetTick() - start) > 1000U) {
-            g_msc_write_state.read_dma_active = 0U;
-            return -1;
-        }
-        if (hsd1.ErrorCode != HAL_SD_ERROR_NONE) {
-            g_msc_write_state.read_dma_active = 0U;
-            return -1;
-        }
-        osThreadYield();
-    }
-
-    g_msc_write_state.read_dma_active = 0U;
-
-    if (hsd1.ErrorCode != HAL_SD_ERROR_NONE) {
+    if (HAL_SD_ReadBlocks(&hsd1, read_target, sector, num_of_blocks, 1000U) != HAL_OK) {
         return -1;
     }
 
@@ -1203,7 +1181,6 @@ void usbd_msc_get_cap(uint8_t busid, uint8_t lun, uint32_t *block_num, uint32_t 
 {
     (void)busid;
     (void)lun;
-    (void)msc_write_init_once();
     *block_num  = g_sd_card_info_struct.LogBlockNbr;
     *block_size = g_sd_card_info_struct.LogBlockSize;
 }
