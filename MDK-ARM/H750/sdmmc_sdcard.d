@@ -81,4 +81,5 @@ h750/sdmmc_sdcard.o: ..\USER\src\sdmmc_sdcard.c \
   ..\Middlewares\Third_Party\FreeRTOS\Source\include\queue.h \
   ..\Middlewares\Third_Party\FreeRTOS\Source\include\event_groups.h \
   ..\Middlewares\Third_Party\FreeRTOS\Source\include\timers.h \
-  ..\Middlewares\Third_Party\FatFs\src\diskio.h
+  ..\Middlewares\Third_Party\FatFs\src\diskio.h ..\Core\Inc\sdmmc.h \
+  ..\Core\Inc\main.h

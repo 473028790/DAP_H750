@@ -2,26 +2,31 @@
   "taskId": "019dbe99-4c08-77d1-a0a5-971a7bf0e495",
   "todos": [
     {
-      "id": "075e40d84da9fc71f21214fe4e2685c8",
-      "content": "评估继续提速的剩余瓶颈",
+      "id": "e7e8116e7000846120259763fc109fe8",
+      "content": "定位 `sd_init()` 与 `MX_SDMMC1_SD_Init()` 的调用点和封装关系",
       "status": "completed"
     },
     {
-      "id": "fdf9c2e47f379e0069f411b597e98368",
-      "content": "深入分析 CherryUSB MSC WRITE10 缓冲生命周期，判断是否允许零拷贝异步写",
+      "id": "c85c8c4b3b5ebe22cc9dbdd05951971c",
+      "content": "识别自定义 SD 驱动/封装文件与 HAL 驱动边界",
       "status": "completed"
     },
     {
-      "id": "6442f210382de7f1403b4848a81b99e7",
-      "content": "基于生命周期分析，决定采用零拷贝异步写或双缓冲写流水线",
+      "id": "6d232f00e4ec1ce7dafbf742a49d0e32",
+      "content": "统一初始化路径到 HAL `MX_SDMMC1_SD_Init()`",
       "status": "completed"
     },
     {
-      "id": "78b69286191dda30e937867b2f86ba7c",
-      "content": "输出分析结论与下一步可安全实施的方案",
+      "id": "899486acec88b8e32ac0700c22771da0",
+      "content": "统一后续 SD 调用到 HAL/基于 `hsd1` 的实现",
+      "status": "completed"
+    },
+    {
+      "id": "03ec7167a190ea08c34dbce602dbd086",
+      "content": "静态检查受影响调用链并总结修改内容",
       "status": "completed"
     }
   ],
-  "lastUpdated": 1777020304311,
+  "lastUpdated": 1777022439541,
   "status": "active"
 }

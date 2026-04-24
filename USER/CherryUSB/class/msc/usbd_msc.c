@@ -46,6 +46,13 @@ USB_NOCACHE_RAM_SECTION struct usbd_msc_priv {
     uint32_t scsi_blk_nbr[CONFIG_USBDEV_MSC_MAX_LUN];
 
     USB_MEM_ALIGNX uint8_t block_buffer[CONFIG_USBDEV_MSC_MAX_BUFSIZE];
+    USB_MEM_ALIGNX uint8_t data_out_buffers[CONFIG_USBDEV_MSC_DATA_OUT_EP_BUFCNT][CONFIG_USBDEV_MSC_MAX_BUFSIZE];
+    uint32_t data_out_nbytes[CONFIG_USBDEV_MSC_DATA_OUT_EP_BUFCNT];
+    uint8_t data_out_ready_mask;
+    uint8_t data_out_submitted_mask;
+    uint8_t data_out_active_idx;
+    uint8_t data_out_pending_idx;
+    bool data_out_inflight;
 
 #if defined(CONFIG_USBDEV_MSC_THREAD)
     usb_osal_mq_t usbd_msc_mq;
@@ -66,10 +73,106 @@ static void usdb_msc_set_max_lun(uint8_t busid)
     g_usbd_msc[busid].max_lun = CONFIG_USBDEV_MSC_MAX_LUN - 1u;
 }
 
+static void usbd_msc_data_out_reset(uint8_t busid)
+{
+    g_usbd_msc[busid].data_out_ready_mask = 0;
+    g_usbd_msc[busid].data_out_submitted_mask = 0;
+    g_usbd_msc[busid].data_out_active_idx = 0;
+    g_usbd_msc[busid].data_out_pending_idx = 0;
+    g_usbd_msc[busid].data_out_inflight = false;
+
+    for (uint8_t i = 0; i < CONFIG_USBDEV_MSC_DATA_OUT_EP_BUFCNT; i++) {
+        g_usbd_msc[busid].data_out_nbytes[i] = 0;
+    }
+}
+
+static uint8_t usbd_msc_data_out_slot_mask(uint8_t idx)
+{
+    return (uint8_t)(1u << idx);
+}
+
+static int usbd_msc_data_out_acquire_free(uint8_t busid)
+{
+    for (uint8_t i = 0; i < CONFIG_USBDEV_MSC_DATA_OUT_EP_BUFCNT; i++) {
+        uint8_t mask = usbd_msc_data_out_slot_mask(i);
+
+        if ((g_usbd_msc[busid].data_out_ready_mask & mask) != 0u) {
+            continue;
+        }
+
+        if ((g_usbd_msc[busid].data_out_submitted_mask & mask) != 0u) {
+            continue;
+        }
+
+        return (int)i;
+    }
+
+    return -1;
+}
+
+static bool usbd_msc_data_out_submit_next(uint8_t busid)
+{
+    uint32_t data_len;
+    int slot;
+
+    if (g_usbd_msc[busid].stage != MSC_DATA_OUT) {
+        return false;
+    }
+
+    if (g_usbd_msc[busid].nsectors == 0u) {
+        return false;
+    }
+
+    if (g_usbd_msc[busid].data_out_inflight) {
+        return true;
+    }
+
+    slot = usbd_msc_data_out_acquire_free(busid);
+    if (slot < 0) {
+        return false;
+    }
+
+    data_len = MIN(g_usbd_msc[busid].nsectors * g_usbd_msc[busid].scsi_blk_size[g_usbd_msc[busid].cbw.bLUN], CONFIG_USBDEV_MSC_MAX_BUFSIZE);
+    g_usbd_msc[busid].data_out_pending_idx = (uint8_t)slot;
+    g_usbd_msc[busid].data_out_submitted_mask |= usbd_msc_data_out_slot_mask((uint8_t)slot);
+    g_usbd_msc[busid].data_out_inflight = true;
+    usbd_ep_start_read(busid, mass_ep_data[busid][MSD_OUT_EP_IDX].ep_addr, g_usbd_msc[busid].data_out_buffers[slot], data_len);
+    return true;
+}
+
+static bool usbd_msc_data_out_get_ready(uint8_t busid, uint8_t *slot, uint32_t *nbytes)
+{
+    for (uint8_t i = 0; i < CONFIG_USBDEV_MSC_DATA_OUT_EP_BUFCNT; i++) {
+        uint8_t idx = (uint8_t)((g_usbd_msc[busid].data_out_active_idx + i) % CONFIG_USBDEV_MSC_DATA_OUT_EP_BUFCNT);
+        uint8_t mask = usbd_msc_data_out_slot_mask(idx);
+
+        if ((g_usbd_msc[busid].data_out_ready_mask & mask) == 0u) {
+            continue;
+        }
+
+        *slot = idx;
+        *nbytes = g_usbd_msc[busid].data_out_nbytes[idx];
+        return true;
+    }
+
+    return false;
+}
+
+static void usbd_msc_data_out_release(uint8_t busid, uint8_t slot)
+{
+    uint8_t mask = usbd_msc_data_out_slot_mask(slot);
+
+    g_usbd_msc[busid].data_out_ready_mask &= (uint8_t)(~mask);
+    g_usbd_msc[busid].data_out_submitted_mask &= (uint8_t)(~mask);
+    g_usbd_msc[busid].data_out_nbytes[slot] = 0;
+    g_usbd_msc[busid].data_out_active_idx = (uint8_t)((slot + 1u) % CONFIG_USBDEV_MSC_DATA_OUT_EP_BUFCNT);
+}
+
 static void usbd_msc_reset(uint8_t busid)
 {
     g_usbd_msc[busid].stage = MSC_READ_CBW;
     g_usbd_msc[busid].readonly = false;
+    usbd_msc_data_out_reset(busid);
 }
 
 static int msc_storage_class_interface_request_handler(uint8_t busid, struct usb_setup_packet *setup, uint8_t **data, uint32_t *len)
@@ -140,6 +243,8 @@ void msc_storage_notify_handler(uint8_t busid, uint8_t event, void *arg)
 
 static void usbd_msc_bot_abort(uint8_t busid)
 {
+    usbd_msc_data_out_reset(busid);
+
     if ((g_usbd_msc[busid].cbw.bmFlags == 0) && (g_usbd_msc[busid].cbw.dDataLength != 0)) {
         usbd_ep_set_stall(busid, mass_ep_data[busid][MSD_OUT_EP_IDX].ep_addr);
     }
@@ -595,10 +700,10 @@ static bool SCSI_write10(uint8_t busid, uint8_t **data, uint32_t *len)
     if (g_usbd_msc[busid].cbw.dDataLength != data_len) {
         return false;
     }
+
+    usbd_msc_data_out_reset(busid);
     g_usbd_msc[busid].stage = MSC_DATA_OUT;
-    data_len = MIN(data_len, CONFIG_USBDEV_MSC_MAX_BUFSIZE);
-    usbd_ep_start_read(busid, mass_ep_data[busid][MSD_OUT_EP_IDX].ep_addr, g_usbd_msc[busid].block_buffer, data_len);
-    return true;
+    return usbd_msc_data_out_submit_next(busid);
 }
 
 static bool SCSI_write12(uint8_t busid, uint8_t **data, uint32_t *len)
@@ -624,10 +729,10 @@ static bool SCSI_write12(uint8_t busid, uint8_t **data, uint32_t *len)
     if (g_usbd_msc[busid].cbw.dDataLength != data_len) {
         return false;
     }
+
+    usbd_msc_data_out_reset(busid);
     g_usbd_msc[busid].stage = MSC_DATA_OUT;
-    data_len = MIN(data_len, CONFIG_USBDEV_MSC_MAX_BUFSIZE);
-    usbd_ep_start_read(busid, mass_ep_data[busid][MSD_OUT_EP_IDX].ep_addr, g_usbd_msc[busid].block_buffer, data_len);
-    return true;
+    return usbd_msc_data_out_submit_next(busid);
 }
 
 static bool SCSI_processRead(uint8_t busid)
@@ -658,29 +763,40 @@ static bool SCSI_processRead(uint8_t busid)
 
 static bool SCSI_processWrite(uint8_t busid, uint32_t nbytes)
 {
-    uint32_t data_len = 0;
+    uint8_t slot;
+    uint32_t ready_nbytes;
+
+    (void)nbytes;
+
+    if (!usbd_msc_data_out_get_ready(busid, &slot, &ready_nbytes)) {
+        return true;
+    }
 
     USB_LOG_DBG("write lba:%d\r\n", g_usbd_msc[busid].start_sector);
 
-    if (usbd_msc_sector_write(busid, g_usbd_msc[busid].cbw.bLUN, g_usbd_msc[busid].start_sector, g_usbd_msc[busid].block_buffer, nbytes) != 0) {
+    if (usbd_msc_sector_write(busid, g_usbd_msc[busid].cbw.bLUN, g_usbd_msc[busid].start_sector, g_usbd_msc[busid].data_out_buffers[slot], ready_nbytes) != 0) {
         (void)usbd_msc_write_flush(busid, g_usbd_msc[busid].cbw.bLUN);
+        usbd_msc_data_out_reset(busid);
         SCSI_SetSenseData(busid, SCSI_KCQHE_WRITEFAULT);
         return false;
     }
 
-    g_usbd_msc[busid].start_sector += (nbytes / g_usbd_msc[busid].scsi_blk_size[g_usbd_msc[busid].cbw.bLUN]);
-    g_usbd_msc[busid].nsectors -= (nbytes / g_usbd_msc[busid].scsi_blk_size[g_usbd_msc[busid].cbw.bLUN]);
-    g_usbd_msc[busid].csw.dDataResidue -= nbytes;
+    g_usbd_msc[busid].start_sector += (ready_nbytes / g_usbd_msc[busid].scsi_blk_size[g_usbd_msc[busid].cbw.bLUN]);
+    g_usbd_msc[busid].nsectors -= (ready_nbytes / g_usbd_msc[busid].scsi_blk_size[g_usbd_msc[busid].cbw.bLUN]);
+    g_usbd_msc[busid].csw.dDataResidue -= ready_nbytes;
+
+    usbd_msc_data_out_release(busid, slot);
 
     if (g_usbd_msc[busid].nsectors == 0) {
         if (usbd_msc_write_flush(busid, g_usbd_msc[busid].cbw.bLUN) != 0) {
+            usbd_msc_data_out_reset(busid);
             SCSI_SetSenseData(busid, SCSI_KCQHE_WRITEFAULT);
             return false;
         }
+        usbd_msc_data_out_reset(busid);
         usbd_msc_send_csw(busid, CSW_STATUS_CMD_PASSED);
     } else {
-        data_len = MIN(g_usbd_msc[busid].nsectors * g_usbd_msc[busid].scsi_blk_size[g_usbd_msc[busid].cbw.bLUN], CONFIG_USBDEV_MSC_MAX_BUFSIZE);
-        usbd_ep_start_read(busid, mass_ep_data[busid][MSD_OUT_EP_IDX].ep_addr, g_usbd_msc[busid].block_buffer, data_len);
+        (void)usbd_msc_data_out_submit_next(busid);
     }
 
     return true;
@@ -786,12 +902,25 @@ void mass_storage_bulk_out(uint8_t busid, uint8_t ep, uint32_t nbytes)
         case MSC_DATA_OUT:
             switch (g_usbd_msc[busid].cbw.CB[0]) {
                 case SCSI_CMD_WRITE10:
-                case SCSI_CMD_WRITE12:
+                case SCSI_CMD_WRITE12: {
+                    uint8_t slot = g_usbd_msc[busid].data_out_pending_idx;
+                    uint8_t mask = usbd_msc_data_out_slot_mask(slot);
+
+                    if ((g_usbd_msc[busid].data_out_submitted_mask & mask) == 0u) {
+                        usbd_msc_data_out_reset(busid);
+                        usbd_msc_send_csw(busid, CSW_STATUS_CMD_FAILED);
+                        break;
+                    }
+
+                    g_usbd_msc[busid].data_out_submitted_mask &= (uint8_t)(~mask);
+                    g_usbd_msc[busid].data_out_ready_mask |= mask;
+                    g_usbd_msc[busid].data_out_nbytes[slot] = nbytes;
+                    g_usbd_msc[busid].data_out_inflight = false;
+
+                    (void)usbd_msc_data_out_submit_next(busid);
 #if defined(CONFIG_USBDEV_MSC_THREAD)
-                    g_usbd_msc[busid].nbytes = nbytes;
                     usb_osal_mq_send(g_usbd_msc[busid].usbd_msc_mq, MSC_DATA_OUT);
 #elif defined(CONFIG_USBDEV_MSC_POLLING)
-                    g_usbd_msc[busid].nbytes = nbytes;
                     g_usbd_msc[busid].event = MSC_DATA_OUT;
 #else
                     if (SCSI_processWrite(busid, nbytes) == false) {
@@ -799,6 +928,7 @@ void mass_storage_bulk_out(uint8_t busid, uint8_t ep, uint32_t nbytes)
                     }
 #endif
                     break;
+                }
                 default:
                     break;
             }
@@ -840,6 +970,7 @@ void mass_storage_bulk_in(uint8_t busid, uint8_t ep, uint32_t nbytes)
 
         /*the host has received the CSW*/
         case MSC_WAIT_CSW:
+            usbd_msc_data_out_reset(busid);
             g_usbd_msc[busid].stage = MSC_READ_CBW;
             USB_LOG_DBG("Start reading cbw\r\n");
             usbd_ep_start_read(busid, mass_ep_data[busid][MSD_OUT_EP_IDX].ep_addr, (uint8_t *)&g_usbd_msc[busid].cbw, USB_SIZEOF_MSC_CBW);

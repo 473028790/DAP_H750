@@ -1,0 +1,37 @@
+{
+  "taskId": "019dbeb8-adb6-71cc-ae75-25d69d441987",
+  "todos": [
+    {
+      "id": "cf2f387fd37af9dc15bf98b8594bbf4c",
+      "content": "审阅 CherryUSB MSC 现有 DATA OUT 路径与相关头文件",
+      "status": "completed"
+    },
+    {
+      "id": "6a4058c40fe4c21ffde53621ed67ee29",
+      "content": "设计多缓冲状态机与最小修改集",
+      "status": "completed"
+    },
+    {
+      "id": "8e6408065a279c9ba4023cc8e3b9304d",
+      "content": "实施 `usbd_msc.c` 重构",
+      "status": "completed"
+    },
+    {
+      "id": "dc73981739338ecb20775b7a8e10f4c5",
+      "content": "必要时补充配置项或头文件定义",
+      "status": "completed"
+    },
+    {
+      "id": "de77e912b99fc23a16dce0f964190cdd",
+      "content": "静态检查 CSW/flush/reset/error 路径",
+      "status": "completed"
+    },
+    {
+      "id": "2b6f22897d2ff3516105e8567cc3792d",
+      "content": "输出修改摘要、风险与测试建议",
+      "status": "in_progress"
+    }
+  ],
+  "lastUpdated": 1777022136863,
+  "status": "archived"
+}

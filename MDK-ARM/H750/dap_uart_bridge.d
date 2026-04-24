@@ -101,4 +101,4 @@ h750/dap_uart_bridge.o: ..\USER\src\dap_uart_bridge.c \
   ..\Middlewares\Third_Party\FatFs\src\diskio.h \
   ..\USER\inc\Bsp_User_Port.h ..\USER\keil_pack\Include\DAP.h \
   ..\Drivers\CMSIS\Include\cmsis_compiler.h ..\USER\inc\sdmmc_sdcard.h \
-  ..\Core\Inc\usart.h ..\Core\Inc\main.h
+  ..\Core\Inc\sdmmc.h ..\Core\Inc\main.h ..\Core\Inc\usart.h

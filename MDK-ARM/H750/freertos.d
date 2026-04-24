@@ -101,4 +101,5 @@ h750/freertos.o: ..\Core\Src\freertos.c \
   ..\USER\CherryUSB\class\msc\usb_msc.h \
   ..\USER\CherryRB\chry_ringbuffer.h \
   ..\USER\keil_pack\Config\DAP_config.h ..\USER\keil_pack\Include\DAP.h \
-  ..\Drivers\CMSIS\Include\cmsis_compiler.h ..\USER\inc\sdmmc_sdcard.h
+  ..\Drivers\CMSIS\Include\cmsis_compiler.h ..\USER\inc\sdmmc_sdcard.h \
+  ..\Core\Inc\sdmmc.h

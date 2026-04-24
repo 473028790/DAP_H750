@@ -101,5 +101,5 @@ h750/dap_main.o: ..\USER\CherryDAP\dap_main.c \
   ..\Middlewares\Third_Party\FatFs\src\diskio.h \
   ..\USER\inc\Bsp_User_Port.h ..\USER\keil_pack\Include\DAP.h \
   ..\Drivers\CMSIS\Include\cmsis_compiler.h ..\USER\inc\sdmmc_sdcard.h \
-  ..\USER\inc\ls013b7dh03.h ..\Core\Inc\sdmmc.h ..\Core\Inc\main.h \
+  ..\Core\Inc\sdmmc.h ..\Core\Inc\main.h ..\USER\inc\ls013b7dh03.h \
   ..\Core\Inc\tim.h ..\Core\Inc\dac.h

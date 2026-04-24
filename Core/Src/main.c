@@ -179,14 +179,13 @@ int main(void)
 	HAL_TIM_PWM_Start(&htim4,TIM_CHANNEL_3);
   HAL_TIM_PWM_Start(&htim8,TIM_CHANNEL_3);
 	HAL_TIM_PWM_Start(&htim12,TIM_CHANNEL_1);
-  sd_init();
-	lcd_main();
-	TestUI_Init();
+ lcd_main();
+ TestUI_Init();
   WS28xx_TypeStructInit();
 
-	
-  HAL_SD_GetCardInfo(&g_sd_handle, &g_sd_card_info_struct);
-  HAL_SD_GetCardCID(&g_sd_handle, &sd_card_cid_struct);
+ 
+  HAL_SD_GetCardInfo(&hsd1, &g_sd_card_info_struct);
+  HAL_SD_GetCardCID(&hsd1, &sd_card_cid_struct);
 
   uint32_t Ret= HAL_RTCEx_BKUPRead(&hrtc,RTC_BKP_DR1);
   HAL_RTC_GetDate(&hrtc, &RTC_Date, RTC_FORMAT_BIN);

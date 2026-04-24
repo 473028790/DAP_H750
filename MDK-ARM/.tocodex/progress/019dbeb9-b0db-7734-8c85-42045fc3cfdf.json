@@ -1,0 +1,32 @@
+{
+  "taskId": "019dbeb9-b0db-7734-8c85-42045fc3cfdf",
+  "todos": [
+    {
+      "id": "fcf18da571d4fb9758138de71f8f56da",
+      "content": "阅读 `../USER/CherryUSB/class/msc/usbd_msc.c` 与必要头文件",
+      "status": "completed"
+    },
+    {
+      "id": "7d051931932e6cdf2d123faf0e0cff5e",
+      "content": "设计并实现 DATA OUT 多缓冲状态机",
+      "status": "completed"
+    },
+    {
+      "id": "d9d06d96d9350c91f5c1086105eff20f",
+      "content": "必要时补充最小配置项",
+      "status": "completed"
+    },
+    {
+      "id": "b2ccb474f3379828fade352dff97d454",
+      "content": "检查 WRITE/CSW/reset/flush/stall/error 路径",
+      "status": "completed"
+    },
+    {
+      "id": "d65924fe82927304e432d9041fd7eaf7",
+      "content": "汇总改动与风险并完成汇报",
+      "status": "in_progress"
+    }
+  ],
+  "lastUpdated": 1777021797939,
+  "status": "active"
+}
