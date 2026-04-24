@@ -905,7 +905,7 @@ void chry_dap_usb2uart2_uart_send_retry(void)
 #if CONFIG_CHERRYDAP_USE_MSC
 #define BLOCK_SIZE  512
 #define BLOCK_COUNT 10
-#define MSC_WRITE_BUFFER_COUNT     4U
+#define MSC_WRITE_BUFFER_COUNT     8U
 #define MSC_SYNC_WRITE_THRESHOLD   0U
 #define MSC_WRITE_QUEUE_TIMEOUT_MS 1000U
 #define MSC_WRITE_FLUSH_TIMEOUT_MS 10000U
@@ -922,6 +922,7 @@ typedef struct
     volatile uint32_t pending_count;
     volatile int32_t last_error;
     volatile uint8_t dma_active;
+    volatile uint8_t read_dma_active;
     uint8_t sequence_open;
     uint8_t initialized;
     osThreadId worker_thread;
@@ -937,13 +938,14 @@ static int msc_write_init_once(void);
 static int msc_write_sync(uint32_t sector, uint8_t *buffer, uint32_t length);
 static int msc_write_dma(uint32_t sector, uint8_t *buffer, uint32_t length);
 static int msc_wait_card_ready(uint32_t timeout_ms);
+static int msc_read_dma(uint32_t sector, uint8_t *buffer, uint32_t length);
 static void msc_write_pending_add(void);
 static void msc_write_pending_sub(void);
 static uint32_t msc_write_pending_get(void);
 
 osMessageQDef(msc_write_free_queue, MSC_WRITE_BUFFER_COUNT, uint32_t);
 osMessageQDef(msc_write_job_queue, MSC_WRITE_BUFFER_COUNT, uint32_t);
-osThreadDef(msc_sd_writer, msc_sd_writer_thread, osPriorityBelowNormal, 0, 1024);
+osThreadDef(msc_sd_writer, msc_sd_writer_thread, osPriorityNormal, 0, 2048);
 
 /* 纭繚鍐呭瓨瀵归綈锛?2瀛楄妭锛夛紝搴斿 D-Cache 鍜?DMA 瑕佹眰 */
 #if defined(__CC_ARM) || (defined(__ARMCC_VERSION) && __ARMCC_VERSION >= 6000000)
@@ -1012,22 +1014,94 @@ static int msc_write_sync(uint32_t sector, uint8_t *buffer, uint32_t length)
     return msc_write_dma(sector, sd_axi_buffer, length);
 }
 
+static int msc_read_dma(uint32_t sector, uint8_t *buffer, uint32_t length)
+{
+    uint32_t num_of_blocks = length / BLOCK_SIZE;
+    uint32_t start = HAL_GetTick();
+    uint8_t *read_target = buffer;
+    uint8_t use_staging_buffer = 0U;
+
+    if ((length == 0U) || ((length % BLOCK_SIZE) != 0U)) {
+        return -1;
+    }
+
+    if ((((uintptr_t)buffer) & 0x1FU) != 0U) {
+        read_target = sd_axi_buffer;
+        use_staging_buffer = 1U;
+    }
+
+    if (msc_wait_card_ready(1000U) != 0) {
+        return -1;
+    }
+
+    hsd1.ErrorCode = HAL_SD_ERROR_NONE;
+    g_msc_write_state.read_dma_active = 1U;
+    if (HAL_SD_ReadBlocks_DMA(&hsd1, read_target, sector, num_of_blocks) != HAL_OK) {
+        g_msc_write_state.read_dma_active = 0U;
+        return -1;
+    }
+
+    while (HAL_SD_GetState(&hsd1) != HAL_SD_STATE_READY) {
+        if ((HAL_GetTick() - start) > 1000U) {
+            g_msc_write_state.read_dma_active = 0U;
+            return -1;
+        }
+        if (hsd1.ErrorCode != HAL_SD_ERROR_NONE) {
+            g_msc_write_state.read_dma_active = 0U;
+            return -1;
+        }
+        osThreadYield();
+    }
+
+    g_msc_write_state.read_dma_active = 0U;
+
+    if (hsd1.ErrorCode != HAL_SD_ERROR_NONE) {
+        return -1;
+    }
+
+    if (msc_wait_card_ready(1000U) != 0) {
+        return -1;
+    }
+
+    if (use_staging_buffer != 0U) {
+        memcpy(buffer, sd_axi_buffer, length);
+    }
+
+    return 0;
+}
+
 uint8_t BSP_SD_CallbacksSuppressed(void)
 {
-    return g_msc_write_state.dma_active;
+    return (uint8_t)(g_msc_write_state.dma_active || g_msc_write_state.read_dma_active);
 }
 
 static int msc_write_dma(uint32_t sector, uint8_t *buffer, uint32_t length)
 {
     uint32_t num_of_blocks = length / BLOCK_SIZE;
     uint32_t start = HAL_GetTick();
+    uint8_t *write_target = buffer;
+    uint8_t use_staging_buffer = 0U;
+
+    if ((length == 0U) || ((length % BLOCK_SIZE) != 0U)) {
+        return -1;
+    }
+
+    if ((((uintptr_t)buffer) & 0x1FU) != 0U) {
+        if (length > sizeof(sd_axi_buffer)) {
+            return -1;
+        }
+        memcpy(sd_axi_buffer, buffer, length);
+        write_target = sd_axi_buffer;
+        use_staging_buffer = 1U;
+    }
 
     if (msc_wait_card_ready(1000U) != 0) {
         return -1;
     }
 
+    hsd1.ErrorCode = HAL_SD_ERROR_NONE;
     g_msc_write_state.dma_active = 1U;
-    if (HAL_SD_WriteBlocks_DMA(&hsd1, buffer, sector, num_of_blocks) != HAL_OK) {
+    if (HAL_SD_WriteBlocks_DMA(&hsd1, write_target, sector, num_of_blocks) != HAL_OK) {
         g_msc_write_state.dma_active = 0U;
         return -1;
     }
@@ -1048,6 +1122,10 @@ static int msc_write_dma(uint32_t sector, uint8_t *buffer, uint32_t length)
 
     if (hsd1.ErrorCode != HAL_SD_ERROR_NONE) {
         return -1;
+    }
+
+    if (use_staging_buffer != 0U) {
+        return msc_wait_card_ready(1000U);
     }
 
     return 0;
@@ -1080,6 +1158,7 @@ static int msc_write_init_once(void)
 
     g_msc_write_state.last_error = 0;
     g_msc_write_state.dma_active = 0U;
+    g_msc_write_state.read_dma_active = 0U;
     g_msc_write_state.pending_count = 0;
     g_msc_write_state.sequence_open = 0;
     g_msc_write_state.initialized = 1;
@@ -1143,24 +1222,10 @@ static uint8_t msc_write_buffers[MSC_WRITE_BUFFER_COUNT][CONFIG_USBDEV_MSC_MAX_B
 #endif
 int usbd_msc_sector_read(uint8_t busid, uint8_t lun, uint32_t sector, uint8_t *buffer, uint32_t length)
 {
-    uint32_t num_of_blocks = length / 512; // 计算本次要读取多少个扇区
+    (void)busid;
+    (void)lun;
 
-    // 1. 确保 SD 卡处于空闲就绪状态
-    while (HAL_SD_GetCardState(&hsd1) != HAL_SD_CARD_TRANSFER) {
-        // 可以加个超时跳出机制
-    }
-
-    // 2. 调用 HAL 库将数据从 SD 卡读取到我们的 AXI 安全缓冲区中
-    // 假设你的 HAL_SD_ReadBlocks 采用了阻塞模式 (也可以用 IT/DMA 模式，这里以轮询为例)
-    if (HAL_SD_ReadBlocks(&hsd1, sd_axi_buffer, sector, num_of_blocks, 1000) != HAL_OK) 
-    {
-        return -1; // 读错误，返回非0值告诉 USB 栈出错了
-    }
-
-    // 3. 将 AXI 缓存区中的数据用 CPU 拷贝到 CherryUSB 传进来的 buffer 中
-    memcpy(buffer, sd_axi_buffer, length); 
-
-    return 0; // 成功返回 0
+    return msc_read_dma(sector, buffer, length);
 }
 
 /* 扇区写入：USB Buffer -> AXI Buffer -> SD 卡 */
