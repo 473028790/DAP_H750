@@ -1,0 +1,349 @@
+*** Using Compiler 'V6.14.1', folder: 'C:\Keil_v5\ARM\ARMCLANG\Bin'
+Build target 'H750'
+../Core/Src/main.c(20): warning: In file included from...../Core/Inc\main.h(34): warning: In file included from...../USER/inc\User_knob.h(5): warning: In file included from...../WouoUI\WouoUI.h(16): warning: In file included from...../WouoUI/WouoUI_widget.h(13): warning: redefinition of typedef 'String' is a C11 feature [-Wtypedef-redefinition]
+typedef char *String;
+              ^
+../WouoUI/WouoUI_page.h(71): note: previous definition is here
+typedef char *String;
+              ^
+../Core/Src/main.c(20): warning: In file included from...../Core/Inc\main.h(34): warning: In file included from...../USER/inc\User_knob.h(5): warning: In file included from...../WouoUI\WouoUI.h(17): warning: In file included from...../WouoUI/WouoUI_win.h(14): warning: redefinition of typedef 'String' is a C11 feature [-Wtypedef-redefinition]
+typedef char *String;
+              ^
+../WouoUI/WouoUI_widget.h(13): note: previous definition is here
+typedef char *String;
+              ^
+../Core/Src/main.c(20): warning: In file included from...../Core/Inc\main.h(34): warning: In file included from...../USER/inc\User_knob.h(5): warning: In file included from...../WouoUI\WouoUI.h(17): warning: In file included from...../WouoUI/WouoUI_win.h(52): warning: redefinition of typedef 'String' is a C11 feature [-Wtypedef-redefinition]
+typedef char *String;
+              ^
+../WouoUI/WouoUI_win.h(14): note: previous definition is here
+typedef char *String;
+              ^
+../Core/Src/main.c(20): warning: In file included from...../Core/Inc\main.h(34): warning: In file included from...../USER/inc\User_knob.h(5): warning: In file included from...../WouoUI\WouoUI.h(23): warning: redefinition of typedef 'String' is a C11 feature [-Wtypedef-redefinition]
+typedef char *String;
+              ^
+../WouoUI/WouoUI_win.h(52): note: previous definition is here
+typedef char *String;
+              ^
+4 warnings generated.
+compiling main.c...
+../Core/Src/tim.c(21): warning: In file included from...../Core/Inc\tim.h(29): warning: In file included from...../Core/Inc\main.h(34): warning: In file included from...../USER/inc\User_knob.h(5): warning: In file included from...../WouoUI\WouoUI.h(16): warning: In file included from...../WouoUI/WouoUI_widget.h(13): warning: redefinition of typedef 'String' is a C11 feature [-Wtypedef-redefinition]
+typedef char *String;
+              ^
+../WouoUI/WouoUI_page.h(71): note: previous definition is here
+typedef char *String;
+              ^
+../Core/Src/tim.c(21): warning: In file included from...../Core/Inc\tim.h(29): warning: In file included from...../Core/Inc\main.h(34): warning: In file included from...../USER/inc\User_knob.h(5): warning: In file included from...../WouoUI\WouoUI.h(17): warning: In file included from...../WouoUI/WouoUI_win.h(14): warning: redefinition of typedef 'String' is a C11 feature [-Wtypedef-redefinition]
+typedef char *String;
+              ^
+../WouoUI/WouoUI_widget.h(13): note: previous definition is here
+typedef char *String;
+              ^
+../Core/Src/tim.c(21): warning: In file included from...../Core/Inc\tim.h(29): warning: In file included from...../Core/Inc\main.h(34): warning: In file included from...../USER/inc\User_knob.h(5): warning: In file included from...../WouoUI\WouoUI.h(17): warning: In file included from...../WouoUI/WouoUI_win.h(52): warning: redefinition of typedef 'String' is a C11 feature [-Wtypedef-redefinition]
+typedef char *String;
+              ^
+../WouoUI/WouoUI_win.h(14): note: previous definition is here
+typedef char *String;
+              ^
+../Core/Src/tim.c(21): warning: In file included from...../Core/Inc\tim.h(29): warning: In file included from...../Core/Inc\main.h(34): warning: In file included from...../USER/inc\User_knob.h(5): warning: In file included from...../WouoUI\WouoUI.h(23): warning: redefinition of typedef 'String' is a C11 feature [-Wtypedef-redefinition]
+typedef char *String;
+              ^
+../WouoUI/WouoUI_win.h(52): note: previous definition is here
+typedef char *String;
+              ^
+../Core/Src/tim.c(621): warning: implicit declaration of function 'DAC_CustomPWM_Start' is invalid in C99 [-Wimplicit-function-declaration]
+          DAC_CustomPWM_Start(pwm_ctrl.v_high, 0.0f, (float)pwm_ctrl.freq_hz, pwm_ctrl.duty * 0.01f);
+          ^
+5 warnings generated.
+compiling tim.c...
+../USER/keil_pack/Source/DAP_vendor.c(28): warning: In file included from...../USER/keil_pack/Config\DAP_config.h(33): warning: In file included from...../Core/Inc\main.h(34): warning: In file included from...../USER/inc\User_knob.h(5): warning: In file included from...../WouoUI\WouoUI.h(16): warning: In file included from...../WouoUI/WouoUI_widget.h(13): warning: redefinition of typedef 'String' is a C11 feature [-Wtypedef-redefinition]
+typedef char *String;
+              ^
+../WouoUI/WouoUI_page.h(71): note: previous definition is here
+typedef char *String;
+              ^
+../USER/keil_pack/Source/DAP_vendor.c(28): warning: In file included from...../USER/keil_pack/Config\DAP_config.h(33): warning: In file included from...../Core/Inc\main.h(34): warning: In file included from...../USER/inc\User_knob.h(5): warning: In file included from...../WouoUI\WouoUI.h(17): warning: In file included from...../WouoUI/WouoUI_win.h(14): warning: redefinition of typedef 'String' is a C11 feature [-Wtypedef-redefinition]
+typedef char *String;
+              ^
+../WouoUI/WouoUI_widget.h(13): note: previous definition is here
+typedef char *String;
+              ^
+../USER/keil_pack/Source/DAP_vendor.c(28): warning: In file included from...../USER/keil_pack/Config\DAP_config.h(33): warning: In file included from...../Core/Inc\main.h(34): warning: In file included from...../USER/inc\User_knob.h(5): warning: In file included from...../WouoUI\WouoUI.h(17): warning: In file included from...../WouoUI/WouoUI_win.h(52): warning: redefinition of typedef 'String' is a C11 feature [-Wtypedef-redefinition]
+typedef char *String;
+              ^
+../WouoUI/WouoUI_win.h(14): note: previous definition is here
+typedef char *String;
+              ^
+../USER/keil_pack/Source/DAP_vendor.c(28): warning: In file included from...../USER/keil_pack/Config\DAP_config.h(33): warning: In file included from...../Core/Inc\main.h(34): warning: In file included from...../USER/inc\User_knob.h(5): warning: In file included from...../WouoUI\WouoUI.h(23): warning: redefinition of typedef 'String' is a C11 feature [-Wtypedef-redefinition]
+typedef char *String;
+              ^
+../WouoUI/WouoUI_win.h(52): note: previous definition is here
+typedef char *String;
+              ^
+4 warnings generated.
+compiling DAP_vendor.c...
+../USER/src/dap_uart_bridge.c(1): warning: In file included from...../USER/CherryDAP\dap_main.h(8): warning: In file included from...../USER/keil_pack/Config\DAP_config.h(33): warning: In file included from...../Core/Inc\main.h(34): warning: In file included from...../USER/inc\User_knob.h(5): warning: In file included from...../WouoUI\WouoUI.h(16): warning: In file included from...../WouoUI/WouoUI_widget.h(13): warning: redefinition of typedef 'String' is a C11 feature [-Wtypedef-redefinition]
+typedef char *String;
+              ^
+../WouoUI/WouoUI_page.h(71): note: previous definition is here
+typedef char *String;
+              ^
+../USER/src/dap_uart_bridge.c(1): warning: In file included from...../USER/CherryDAP\dap_main.h(8): warning: In file included from...../USER/keil_pack/Config\DAP_config.h(33): warning: In file included from...../Core/Inc\main.h(34): warning: In file included from...../USER/inc\User_knob.h(5): warning: In file included from...../WouoUI\WouoUI.h(17): warning: In file included from...../WouoUI/WouoUI_win.h(14): warning: redefinition of typedef 'String' is a C11 feature [-Wtypedef-redefinition]
+typedef char *String;
+              ^
+../WouoUI/WouoUI_widget.h(13): note: previous definition is here
+typedef char *String;
+              ^
+../USER/src/dap_uart_bridge.c(1): warning: In file included from...../USER/CherryDAP\dap_main.h(8): warning: In file included from...../USER/keil_pack/Config\DAP_config.h(33): warning: In file included from...../Core/Inc\main.h(34): warning: In file included from...../USER/inc\User_knob.h(5): warning: In file included from...../WouoUI\WouoUI.h(17): warning: In file included from...../WouoUI/WouoUI_win.h(52): warning: redefinition of typedef 'String' is a C11 feature [-Wtypedef-redefinition]
+typedef char *String;
+              ^
+../WouoUI/WouoUI_win.h(14): note: previous definition is here
+typedef char *String;
+              ^
+../USER/src/dap_uart_bridge.c(1): warning: In file included from...../USER/CherryDAP\dap_main.h(8): warning: In file included from...../USER/keil_pack/Config\DAP_config.h(33): warning: In file included from...../Core/Inc\main.h(34): warning: In file included from...../USER/inc\User_knob.h(5): warning: In file included from...../WouoUI\WouoUI.h(23): warning: redefinition of typedef 'String' is a C11 feature [-Wtypedef-redefinition]
+typedef char *String;
+              ^
+../WouoUI/WouoUI_win.h(52): note: previous definition is here
+typedef char *String;
+              ^
+4 warnings generated.
+compiling dap_uart_bridge.c...
+../Core/Src/freertos.c(23): warning: In file included from...../Core/Inc\main.h(34): warning: In file included from...../USER/inc\User_knob.h(5): warning: In file included from...../WouoUI\WouoUI.h(16): warning: In file included from...../WouoUI/WouoUI_widget.h(13): warning: redefinition of typedef 'String' is a C11 feature [-Wtypedef-redefinition]
+typedef char *String;
+              ^
+../WouoUI/WouoUI_page.h(71): note: previous definition is here
+typedef char *String;
+              ^
+../Core/Src/freertos.c(23): warning: In file included from...../Core/Inc\main.h(34): warning: In file included from...../USER/inc\User_knob.h(5): warning: In file included from...../WouoUI\WouoUI.h(17): warning: In file included from...../WouoUI/WouoUI_win.h(14): warning: redefinition of typedef 'String' is a C11 feature [-Wtypedef-redefinition]
+typedef char *String;
+              ^
+../WouoUI/WouoUI_widget.h(13): note: previous definition is here
+typedef char *String;
+              ^
+../Core/Src/freertos.c(23): warning: In file included from...../Core/Inc\main.h(34): warning: In file included from...../USER/inc\User_knob.h(5): warning: In file included from...../WouoUI\WouoUI.h(17): warning: In file included from...../WouoUI/WouoUI_win.h(52): warning: redefinition of typedef 'String' is a C11 feature [-Wtypedef-redefinition]
+typedef char *String;
+              ^
+../WouoUI/WouoUI_win.h(14): note: previous definition is here
+typedef char *String;
+              ^
+../Core/Src/freertos.c(23): warning: In file included from...../Core/Inc\main.h(34): warning: In file included from...../USER/inc\User_knob.h(5): warning: In file included from...../WouoUI\WouoUI.h(23): warning: redefinition of typedef 'String' is a C11 feature [-Wtypedef-redefinition]
+typedef char *String;
+              ^
+../WouoUI/WouoUI_win.h(52): note: previous definition is here
+typedef char *String;
+              ^
+../Core/Src/freertos.c(316): warning: implicit declaration of function 'FDCAN_Test_Loop' is invalid in C99 [-Wimplicit-function-declaration]
+    FDCAN_Test_Loop();
+    ^
+5 warnings generated.
+compiling freertos.c...
+../USER/CherryDAP/dap_main.c(1): warning: In file included from...../USER/CherryDAP/dap_main.h(8): warning: In file included from...../USER/keil_pack/Config\DAP_config.h(33): warning: In file included from...../Core/Inc\main.h(34): warning: In file included from...../USER/inc\User_knob.h(5): warning: In file included from...../WouoUI\WouoUI.h(16): warning: In file included from...../WouoUI/WouoUI_widget.h(13): warning: redefinition of typedef 'String' is a C11 feature [-Wtypedef-redefinition]
+typedef char *String;
+              ^
+../WouoUI/WouoUI_page.h(71): note: previous definition is here
+typedef char *String;
+              ^
+../USER/CherryDAP/dap_main.c(1): warning: In file included from...../USER/CherryDAP/dap_main.h(8): warning: In file included from...../USER/keil_pack/Config\DAP_config.h(33): warning: In file included from...../Core/Inc\main.h(34): warning: In file included from...../USER/inc\User_knob.h(5): warning: In file included from...../WouoUI\WouoUI.h(17): warning: In file included from...../WouoUI/WouoUI_win.h(14): warning: redefinition of typedef 'String' is a C11 feature [-Wtypedef-redefinition]
+typedef char *String;
+              ^
+../WouoUI/WouoUI_widget.h(13): note: previous definition is here
+typedef char *String;
+              ^
+../USER/CherryDAP/dap_main.c(1): warning: In file included from...../USER/CherryDAP/dap_main.h(8): warning: In file included from...../USER/keil_pack/Config\DAP_config.h(33): warning: In file included from...../Core/Inc\main.h(34): warning: In file included from...../USER/inc\User_knob.h(5): warning: In file included from...../WouoUI\WouoUI.h(17): warning: In file included from...../WouoUI/WouoUI_win.h(52): warning: redefinition of typedef 'String' is a C11 feature [-Wtypedef-redefinition]
+typedef char *String;
+              ^
+../WouoUI/WouoUI_win.h(14): note: previous definition is here
+typedef char *String;
+              ^
+../USER/CherryDAP/dap_main.c(1): warning: In file included from...../USER/CherryDAP/dap_main.h(8): warning: In file included from...../USER/keil_pack/Config\DAP_config.h(33): warning: In file included from...../Core/Inc\main.h(34): warning: In file included from...../USER/inc\User_knob.h(5): warning: In file included from...../WouoUI\WouoUI.h(23): warning: redefinition of typedef 'String' is a C11 feature [-Wtypedef-redefinition]
+typedef char *String;
+              ^
+../WouoUI/WouoUI_win.h(52): note: previous definition is here
+typedef char *String;
+              ^
+4 warnings generated.
+compiling dap_main.c...
+../USER/SWD/SWD_host.c(7): warning: In file included from...../USER/keil_pack/Config\DAP_config.h(33): warning: In file included from...../Core/Inc\main.h(34): warning: In file included from...../USER/inc\User_knob.h(5): warning: In file included from...../WouoUI\WouoUI.h(16): warning: In file included from...../WouoUI/WouoUI_widget.h(13): warning: redefinition of typedef 'String' is a C11 feature [-Wtypedef-redefinition]
+typedef char *String;
+              ^
+../WouoUI/WouoUI_page.h(71): note: previous definition is here
+typedef char *String;
+              ^
+../USER/SWD/SWD_host.c(7): warning: In file included from...../USER/keil_pack/Config\DAP_config.h(33): warning: In file included from...../Core/Inc\main.h(34): warning: In file included from...../USER/inc\User_knob.h(5): warning: In file included from...../WouoUI\WouoUI.h(17): warning: In file included from...../WouoUI/WouoUI_win.h(14): warning: redefinition of typedef 'String' is a C11 feature [-Wtypedef-redefinition]
+typedef char *String;
+              ^
+../WouoUI/WouoUI_widget.h(13): note: previous definition is here
+typedef char *String;
+              ^
+../USER/SWD/SWD_host.c(7): warning: In file included from...../USER/keil_pack/Config\DAP_config.h(33): warning: In file included from...../Core/Inc\main.h(34): warning: In file included from...../USER/inc\User_knob.h(5): warning: In file included from...../WouoUI\WouoUI.h(17): warning: In file included from...../WouoUI/WouoUI_win.h(52): warning: redefinition of typedef 'String' is a C11 feature [-Wtypedef-redefinition]
+typedef char *String;
+              ^
+../WouoUI/WouoUI_win.h(14): note: previous definition is here
+typedef char *String;
+              ^
+../USER/SWD/SWD_host.c(7): warning: In file included from...../USER/keil_pack/Config\DAP_config.h(33): warning: In file included from...../Core/Inc\main.h(34): warning: In file included from...../USER/inc\User_knob.h(5): warning: In file included from...../WouoUI\WouoUI.h(23): warning: redefinition of typedef 'String' is a C11 feature [-Wtypedef-redefinition]
+typedef char *String;
+              ^
+../WouoUI/WouoUI_win.h(52): note: previous definition is here
+typedef char *String;
+              ^
+../USER/SWD/SWD_host.c(36): warning: 'SCB_AIRCR_PRIGROUP_Pos' macro redefined [-Wmacro-redefined]
+#define SCB_AIRCR_PRIGROUP_Pos              8
+        ^
+../Drivers/CMSIS/Include\core_cm7.h(570): note: previous definition is here
+#define SCB_AIRCR_PRIGROUP_Pos              8U                                            /*!< SCB AIRCR: PRIGROUP Position */
+        ^
+5 warnings generated.
+compiling SWD_host.c...
+../USER/keil_pack/Source/DAP.c(29): warning: In file included from...../USER/keil_pack/Config\DAP_config.h(33): warning: In file included from...../Core/Inc\main.h(34): warning: In file included from...../USER/inc\User_knob.h(5): warning: In file included from...../WouoUI\WouoUI.h(16): warning: In file included from...../WouoUI/WouoUI_widget.h(13): warning: redefinition of typedef 'String' is a C11 feature [-Wtypedef-redefinition]
+typedef char *String;
+              ^
+../WouoUI/WouoUI_page.h(71): note: previous definition is here
+typedef char *String;
+              ^
+../USER/keil_pack/Source/DAP.c(29): warning: In file included from...../USER/keil_pack/Config\DAP_config.h(33): warning: In file included from...../Core/Inc\main.h(34): warning: In file included from...../USER/inc\User_knob.h(5): warning: In file included from...../WouoUI\WouoUI.h(17): warning: In file included from...../WouoUI/WouoUI_win.h(14): warning: redefinition of typedef 'String' is a C11 feature [-Wtypedef-redefinition]
+typedef char *String;
+              ^
+../WouoUI/WouoUI_widget.h(13): note: previous definition is here
+typedef char *String;
+              ^
+../USER/keil_pack/Source/DAP.c(29): warning: In file included from...../USER/keil_pack/Config\DAP_config.h(33): warning: In file included from...../Core/Inc\main.h(34): warning: In file included from...../USER/inc\User_knob.h(5): warning: In file included from...../WouoUI\WouoUI.h(17): warning: In file included from...../WouoUI/WouoUI_win.h(52): warning: redefinition of typedef 'String' is a C11 feature [-Wtypedef-redefinition]
+typedef char *String;
+              ^
+../WouoUI/WouoUI_win.h(14): note: previous definition is here
+typedef char *String;
+              ^
+../USER/keil_pack/Source/DAP.c(29): warning: In file included from...../USER/keil_pack/Config\DAP_config.h(33): warning: In file included from...../Core/Inc\main.h(34): warning: In file included from...../USER/inc\User_knob.h(5): warning: In file included from...../WouoUI\WouoUI.h(23): warning: redefinition of typedef 'String' is a C11 feature [-Wtypedef-redefinition]
+typedef char *String;
+              ^
+../WouoUI/WouoUI_win.h(52): note: previous definition is here
+typedef char *String;
+              ^
+4 warnings generated.
+compiling DAP.c...
+../USER/keil_pack/Source/SW_DP.c(20): warning: In file included from...../USER/keil_pack/Config\DAP_config.h(33): warning: In file included from...../Core/Inc\main.h(34): warning: In file included from...../USER/inc\User_knob.h(5): warning: In file included from...../WouoUI\WouoUI.h(16): warning: In file included from...../WouoUI/WouoUI_widget.h(13): warning: redefinition of typedef 'String' is a C11 feature [-Wtypedef-redefinition]
+typedef char *String;
+              ^
+../WouoUI/WouoUI_page.h(71): note: previous definition is here
+typedef char *String;
+              ^
+../USER/keil_pack/Source/SW_DP.c(20): warning: In file included from...../USER/keil_pack/Config\DAP_config.h(33): warning: In file included from...../Core/Inc\main.h(34): warning: In file included from...../USER/inc\User_knob.h(5): warning: In file included from...../WouoUI\WouoUI.h(17): warning: In file included from...../WouoUI/WouoUI_win.h(14): warning: redefinition of typedef 'String' is a C11 feature [-Wtypedef-redefinition]
+typedef char *String;
+              ^
+../WouoUI/WouoUI_widget.h(13): note: previous definition is here
+typedef char *String;
+              ^
+../USER/keil_pack/Source/SW_DP.c(20): warning: In file included from...../USER/keil_pack/Config\DAP_config.h(33): warning: In file included from...../Core/Inc\main.h(34): warning: In file included from...../USER/inc\User_knob.h(5): warning: In file included from...../WouoUI\WouoUI.h(17): warning: In file included from...../WouoUI/WouoUI_win.h(52): warning: redefinition of typedef 'String' is a C11 feature [-Wtypedef-redefinition]
+typedef char *String;
+              ^
+../WouoUI/WouoUI_win.h(14): note: previous definition is here
+typedef char *String;
+              ^
+../USER/keil_pack/Source/SW_DP.c(20): warning: In file included from...../USER/keil_pack/Config\DAP_config.h(33): warning: In file included from...../Core/Inc\main.h(34): warning: In file included from...../USER/inc\User_knob.h(5): warning: In file included from...../WouoUI\WouoUI.h(23): warning: redefinition of typedef 'String' is a C11 feature [-Wtypedef-redefinition]
+typedef char *String;
+              ^
+../WouoUI/WouoUI_win.h(52): note: previous definition is here
+typedef char *String;
+              ^
+../USER/keil_pack/Source/SW_DP.c(221): warning: duplicate 'static' declaration specifier [-Wduplicate-decl-specifier]
+static __STATIC_FORCEINLINE uint32_t SWD_SPI_PinModeShift(uint16_t pin)
+       ^
+../Drivers/CMSIS/Include/cmsis_armclang.h(47): note: expanded from macro '__STATIC_FORCEINLINE'
+  #define __STATIC_FORCEINLINE                   __attribute__((always_inline)) static __inline
+                                                                                ^
+../USER/keil_pack/Source/SW_DP.c(226): warning: duplicate 'static' declaration specifier [-Wduplicate-decl-specifier]
+static __STATIC_FORCEINLINE void SWD_SPI_SetPinMode(GPIO_TypeDef *port, uint16_t pin, uint32_t mode)
+       ^
+../Drivers/CMSIS/Include/cmsis_armclang.h(47): note: expanded from macro '__STATIC_FORCEINLINE'
+  #define __STATIC_FORCEINLINE                   __attribute__((always_inline)) static __inline
+                                                                                ^
+../USER/keil_pack/Source/SW_DP.c(233): warning: duplicate 'static' declaration specifier [-Wduplicate-decl-specifier]
+static __STATIC_FORCEINLINE void SWD_SPI_SwdioToOutput(void)
+       ^
+../Drivers/CMSIS/Include/cmsis_armclang.h(47): note: expanded from macro '__STATIC_FORCEINLINE'
+  #define __STATIC_FORCEINLINE                   __attribute__((always_inline)) static __inline
+                                                                                ^
+../USER/keil_pack/Source/SW_DP.c(242): warning: duplicate 'static' declaration specifier [-Wduplicate-decl-specifier]
+static __STATIC_FORCEINLINE void SWD_SPI_SwdioToInput(void)
+       ^
+../Drivers/CMSIS/Include/cmsis_armclang.h(47): note: expanded from macro '__STATIC_FORCEINLINE'
+  #define __STATIC_FORCEINLINE                   __attribute__((always_inline)) static __inline
+                                                                                ^
+../USER/keil_pack/Source/SW_DP.c(251): warning: duplicate 'static' declaration specifier [-Wduplicate-decl-specifier]
+static __STATIC_FORCEINLINE void SWD_SPI_ClearTransferFlags(void)
+       ^
+../Drivers/CMSIS/Include/cmsis_armclang.h(47): note: expanded from macro '__STATIC_FORCEINLINE'
+  #define __STATIC_FORCEINLINE                   __attribute__((always_inline)) static __inline
+                                                                                ^
+../USER/keil_pack/Source/SW_DP.c(256): warning: duplicate 'static' declaration specifier [-Wduplicate-decl-specifier]
+static __STATIC_FORCEINLINE void SWD_SPI_Enable(SPI_TypeDef *spi)
+       ^
+../Drivers/CMSIS/Include/cmsis_armclang.h(47): note: expanded from macro '__STATIC_FORCEINLINE'
+  #define __STATIC_FORCEINLINE                   __attribute__((always_inline)) static __inline
+                                                                                ^
+../USER/keil_pack/Source/SW_DP.c(261): warning: duplicate 'static' declaration specifier [-Wduplicate-decl-specifier]
+static __STATIC_FORCEINLINE void SWD_SPI_Disable(SPI_TypeDef *spi)
+       ^
+../Drivers/CMSIS/Include/cmsis_armclang.h(47): note: expanded from macro '__STATIC_FORCEINLINE'
+  #define __STATIC_FORCEINLINE                   __attribute__((always_inline)) static __inline
+                                                                                ^
+../USER/keil_pack/Source/SW_DP.c(266): warning: duplicate 'static' declaration specifier [-Wduplicate-decl-specifier]
+static __STATIC_FORCEINLINE void SWD_SPI_SetTransferSize(SPI_TypeDef *spi, uint32_t count)
+       ^
+../Drivers/CMSIS/Include/cmsis_armclang.h(47): note: expanded from macro '__STATIC_FORCEINLINE'
+  #define __STATIC_FORCEINLINE                   __attribute__((always_inline)) static __inline
+                                                                                ^
+../USER/keil_pack/Source/SW_DP.c(271): warning: duplicate 'static' declaration specifier [-Wduplicate-decl-specifier]
+static __STATIC_FORCEINLINE void SWD_SPI_SetLineTx(SPI_TypeDef *spi)
+       ^
+../Drivers/CMSIS/Include/cmsis_armclang.h(47): note: expanded from macro '__STATIC_FORCEINLINE'
+  #define __STATIC_FORCEINLINE                   __attribute__((always_inline)) static __inline
+                                                                                ^
+../USER/keil_pack/Source/SW_DP.c(280): warning: duplicate 'static' declaration specifier [-Wduplicate-decl-specifier]
+static __STATIC_FORCEINLINE void SWD_SPI_SetLineRx(SPI_TypeDef *spi)
+       ^
+../Drivers/CMSIS/Include/cmsis_armclang.h(47): note: expanded from macro '__STATIC_FORCEINLINE'
+  #define __STATIC_FORCEINLINE                   __attribute__((always_inline)) static __inline
+                                                                                ^
+../USER/keil_pack/Source/SW_DP.c(329): warning: duplicate 'static' declaration specifier [-Wduplicate-decl-specifier]
+static __STATIC_FORCEINLINE uint16_t SWD_SPI_FrameMask(uint8_t bits)
+       ^
+../Drivers/CMSIS/Include/cmsis_armclang.h(47): note: expanded from macro '__STATIC_FORCEINLINE'
+  #define __STATIC_FORCEINLINE                   __attribute__((always_inline)) static __inline
+                                                                                ^
+../USER/keil_pack/Source/SW_DP.c(474): warning: duplicate 'static' declaration specifier [-Wduplicate-decl-specifier]
+static __STATIC_FORCEINLINE void SWD_SPI_SelectProtocolSpeed(void)
+       ^
+../Drivers/CMSIS/Include/cmsis_armclang.h(47): note: expanded from macro '__STATIC_FORCEINLINE'
+  #define __STATIC_FORCEINLINE                   __attribute__((always_inline)) static __inline
+                                                                                ^
+../USER/keil_pack/Source/SW_DP.c(479): warning: duplicate 'static' declaration specifier [-Wduplicate-decl-specifier]
+static __STATIC_FORCEINLINE void SWD_SPI_SelectFastSpeed(void)
+       ^
+../Drivers/CMSIS/Include/cmsis_armclang.h(47): note: expanded from macro '__STATIC_FORCEINLINE'
+  #define __STATIC_FORCEINLINE                   __attribute__((always_inline)) static __inline
+                                                                                ^
+../USER/keil_pack/Source/SW_DP.c(774): warning: duplicate 'static' declaration specifier [-Wduplicate-decl-specifier]
+static __STATIC_FORCEINLINE void SWD_GPIO_Delay(void)
+       ^
+../Drivers/CMSIS/Include/cmsis_armclang.h(47): note: expanded from macro '__STATIC_FORCEINLINE'
+  #define __STATIC_FORCEINLINE                   __attribute__((always_inline)) static __inline
+                                                                                ^
+../USER/keil_pack/Source/SW_DP.c(891): warning: duplicate 'static' declaration specifier [-Wduplicate-decl-specifier]
+static __STATIC_FORCEINLINE void SWD_GPIO_SessionToOutput(void)
+       ^
+../Drivers/CMSIS/Include/cmsis_armclang.h(47): note: expanded from macro '__STATIC_FORCEINLINE'
+  #define __STATIC_FORCEINLINE                   __attribute__((always_inline)) static __inline
+                                                                                ^
+../USER/keil_pack/Source/SW_DP.c(897): warning: duplicate 'static' declaration specifier [-Wduplicate-decl-specifier]
+static __STATIC_FORCEINLINE void SWD_GPIO_SessionToInput(void)
+       ^
+../Drivers/CMSIS/Include/cmsis_armclang.h(47): note: expanded from macro '__STATIC_FORCEINLINE'
+  #define __STATIC_FORCEINLINE                   __attribute__((always_inline)) static __inline
+                                                                                ^
+20 warnings generated.
+compiling SW_DP.c...
+linking...
+Program Size: Code=113320 RO-data=13492 RW-data=66196 ZI-data=30128  
+FromELF: creating hex file...
+"H750\H750.axf" - 0 Error(s), 55 Warning(s).
+Build Time Elapsed:  00:00:04

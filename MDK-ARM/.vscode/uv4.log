@@ -1,0 +1,33 @@
+*** Using Compiler 'V6.14.1', folder: 'C:\Keil_v5\ARM\ARMCLANG\Bin'
+Build target 'H750'
+../Core/Src/tim.c(21): warning: In file included from...../Core/Inc\tim.h(29): warning: In file included from...../Core/Inc\main.h(34): warning: In file included from...../USER/inc\User_knob.h(5): warning: In file included from...../WouoUI\WouoUI.h(16): warning: In file included from...../WouoUI/WouoUI_widget.h(13): warning: redefinition of typedef 'String' is a C11 feature [-Wtypedef-redefinition]
+typedef char *String;
+              ^
+../WouoUI/WouoUI_page.h(71): note: previous definition is here
+typedef char *String;
+              ^
+../Core/Src/tim.c(21): warning: In file included from...../Core/Inc\tim.h(29): warning: In file included from...../Core/Inc\main.h(34): warning: In file included from...../USER/inc\User_knob.h(5): warning: In file included from...../WouoUI\WouoUI.h(17): warning: In file included from...../WouoUI/WouoUI_win.h(14): warning: redefinition of typedef 'String' is a C11 feature [-Wtypedef-redefinition]
+typedef char *String;
+              ^
+../WouoUI/WouoUI_widget.h(13): note: previous definition is here
+typedef char *String;
+              ^
+../Core/Src/tim.c(21): warning: In file included from...../Core/Inc\tim.h(29): warning: In file included from...../Core/Inc\main.h(34): warning: In file included from...../USER/inc\User_knob.h(5): warning: In file included from...../WouoUI\WouoUI.h(17): warning: In file included from...../WouoUI/WouoUI_win.h(52): warning: redefinition of typedef 'String' is a C11 feature [-Wtypedef-redefinition]
+typedef char *String;
+              ^
+../WouoUI/WouoUI_win.h(14): note: previous definition is here
+typedef char *String;
+              ^
+../Core/Src/tim.c(21): warning: In file included from...../Core/Inc\tim.h(29): warning: In file included from...../Core/Inc\main.h(34): warning: In file included from...../USER/inc\User_knob.h(5): warning: In file included from...../WouoUI\WouoUI.h(23): warning: redefinition of typedef 'String' is a C11 feature [-Wtypedef-redefinition]
+typedef char *String;
+              ^
+../WouoUI/WouoUI_win.h(52): note: previous definition is here
+typedef char *String;
+              ^
+4 warnings generated.
+compiling tim.c...
+linking...
+Program Size: Code=113796 RO-data=13484 RW-data=66196 ZI-data=30128  
+FromELF: creating hex file...
+"H750\H750.axf" - 0 Error(s), 4 Warning(s).
+Build Time Elapsed:  00:00:02
