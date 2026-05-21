@@ -151,7 +151,7 @@ int main(void)
   MX_I2C3_Init();
   MX_USART1_UART_Init();
   MX_TIM1_Init();
-//  MX_TIM12_Init();
+  MX_TIM12_Init();
   MX_USART6_UART_Init();
   MX_FDCAN1_Init();
   MX_FATFS_Init();
@@ -169,6 +169,7 @@ int main(void)
   USER_OUT_3V3_EN;
   USER_OUT_5V_EN;
   USER_POWER_3V3_EN;
+//	USER_POWER_5V_EN;
   HAL_TIM_Base_Start_IT(&htim2);
   bsp_fdcan1_init();
   HAL_GPIO_WritePin(GPIOE, GPIO_PIN_2, GPIO_PIN_SET);

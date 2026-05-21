@@ -6,17 +6,17 @@ h750/user_knob.o: ..\USER\src\User_knob.c ..\USER\inc\User_knob.h \
   ..\Drivers\CMSIS\Device\ST\STM32H7xx\Include\stm32h7xx.h \
   ..\Drivers\CMSIS\Device\ST\STM32H7xx\Include\stm32h750xx.h \
   ..\Drivers\CMSIS\Include\core_cm7.h \
-  C:\KeilARM\ARM\ARMCLANG\Bin\..\include\stdint.h \
+  C:\Keil_v5\ARM\ARMCLANG\Bin\..\include\stdint.h \
   ..\Drivers\CMSIS\Include\cmsis_version.h \
   ..\Drivers\CMSIS\Include\cmsis_compiler.h \
   ..\Drivers\CMSIS\Include\cmsis_armclang.h \
-  C:\KeilARM\ARM\ARMCLANG\Bin\..\include\arm_compat.h \
-  C:\KeilARM\ARM\ARMCLANG\Bin\..\include\arm_acle.h \
+  C:\Keil_v5\ARM\ARMCLANG\Bin\..\include\arm_compat.h \
+  C:\Keil_v5\ARM\ARMCLANG\Bin\..\include\arm_acle.h \
   ..\Drivers\CMSIS\Include\mpu_armv7.h \
   ..\Drivers\CMSIS\Device\ST\STM32H7xx\Include\system_stm32h7xx.h \
   ..\Drivers\STM32H7xx_HAL_Driver\Inc\Legacy\stm32_hal_legacy.h \
-  C:\KeilARM\ARM\ARMCLANG\Bin\..\include\stddef.h \
-  C:\KeilARM\ARM\ARMCLANG\Bin\..\include\math.h \
+  C:\Keil_v5\ARM\ARMCLANG\Bin\..\include\stddef.h \
+  C:\Keil_v5\ARM\ARMCLANG\Bin\..\include\math.h \
   ..\Drivers\STM32H7xx_HAL_Driver\Inc\stm32h7xx_hal_rcc_ex.h \
   ..\Drivers\STM32H7xx_HAL_Driver\Inc\stm32h7xx_hal_gpio.h \
   ..\Drivers\STM32H7xx_HAL_Driver\Inc\stm32h7xx_hal_gpio_ex.h \
@@ -75,9 +75,9 @@ h750/user_knob.o: ..\USER\src\User_knob.c ..\USER\inc\User_knob.h \
   ..\Middlewares\Third_Party\FreeRTOS\Source\include\timers.h \
   ..\Middlewares\Third_Party\FatFs\src\diskio.h ..\WouoUI\WouoUI.h \
   ..\WouoUI\WouoUI_conf.h \
-  C:\KeilARM\ARM\ARMCLANG\Bin\..\include\stdbool.h \
-  C:\KeilARM\ARM\ARMCLANG\Bin\..\include\stdio.h ..\WouoUI\WouoUI_oled.h \
+  C:\Keil_v5\ARM\ARMCLANG\Bin\..\include\stdbool.h \
+  C:\Keil_v5\ARM\ARMCLANG\Bin\..\include\stdio.h ..\WouoUI\WouoUI_oled.h \
   ..\WouoUI\WouoUI_font.h ..\WouoUI\WouoUI_port.h \
-  C:\KeilARM\ARM\ARMCLANG\Bin\..\include\string.h \
+  C:\Keil_v5\ARM\ARMCLANG\Bin\..\include\string.h \
   ..\WouoUI\WouoUI_page.h ..\WouoUI\WouoUI_widget.h \
   ..\WouoUI\WouoUI_win.h ..\USER\inc\User_Hardware.h

@@ -1,13 +1,13 @@
 h750/usb_osal_freertos.o: ..\USER\CherryUSB\osal\usb_osal_freertos.c \
   ..\USER\CherryUSB\common\usb_osal.h \
-  C:\KeilARM\ARM\ARMCLANG\Bin\..\include\stdint.h \
-  C:\KeilARM\ARM\ARMCLANG\Bin\..\include\string.h \
-  C:\KeilARM\ARM\ARMCLANG\Bin\..\include\stdbool.h \
+  C:\Keil_v5\ARM\ARMCLANG\Bin\..\include\stdint.h \
+  C:\Keil_v5\ARM\ARMCLANG\Bin\..\include\string.h \
+  C:\Keil_v5\ARM\ARMCLANG\Bin\..\include\stdbool.h \
   ..\USER\CherryUSB\common\usb_errno.h ..\USER\inc\usb_config.h \
   ..\USER\CherryUSB\common\usb_log.h \
-  C:\KeilARM\ARM\ARMCLANG\Bin\..\include\stdio.h \
+  C:\Keil_v5\ARM\ARMCLANG\Bin\..\include\stdio.h \
   ..\Middlewares\Third_Party\FreeRTOS\Source\include\FreeRTOS.h \
-  C:\KeilARM\ARM\ARMCLANG\Bin\..\include\stddef.h \
+  C:\Keil_v5\ARM\ARMCLANG\Bin\..\include\stddef.h \
   ..\Core\Inc\FreeRTOSConfig.h \
   ..\Middlewares\Third_Party\FreeRTOS\Source\include\projdefs.h \
   ..\Middlewares\Third_Party\FreeRTOS\Source\include\portable.h \

@@ -1,17 +1,17 @@
 h750/dap_uart_bridge.o: ..\USER\src\dap_uart_bridge.c \
   ..\USER\CherryDAP\dap_main.h ..\USER\CherryUSB\core\usbd_core.h \
-  C:\KeilARM\ARM\ARMCLANG\Bin\..\include\stdbool.h \
-  C:\KeilARM\ARM\ARMCLANG\Bin\..\include\string.h \
-  C:\KeilARM\ARM\ARMCLANG\Bin\..\include\stdint.h \
-  C:\KeilARM\ARM\ARMCLANG\Bin\..\include\stdlib.h \
+  C:\Keil_v5\ARM\ARMCLANG\Bin\..\include\stdbool.h \
+  C:\Keil_v5\ARM\ARMCLANG\Bin\..\include\string.h \
+  C:\Keil_v5\ARM\ARMCLANG\Bin\..\include\stdint.h \
+  C:\Keil_v5\ARM\ARMCLANG\Bin\..\include\stdlib.h \
   ..\USER\inc\usb_config.h ..\USER\CherryUSB\common\usb_util.h \
   ..\USER\CherryUSB\common\usb_errno.h \
   ..\USER\CherryUSB\common\usb_def.h ..\USER\CherryUSB\common\usb_list.h \
   ..\USER\CherryUSB\common\usb_log.h \
-  C:\KeilARM\ARM\ARMCLANG\Bin\..\include\stdio.h \
+  C:\Keil_v5\ARM\ARMCLANG\Bin\..\include\stdio.h \
   ..\USER\CherryUSB\common\usb_dc.h ..\USER\CherryUSB\common\usb_osal.h \
   ..\USER\CherryUSB\common\usb_memcpy.h \
-  C:\KeilARM\ARM\ARMCLANG\Bin\..\include\stddef.h \
+  C:\Keil_v5\ARM\ARMCLANG\Bin\..\include\stddef.h \
   ..\USER\CherryUSB\common\usb_dcache.h \
   ..\USER\CherryUSB\common\usb_version.h \
   ..\USER\CherryUSB\class\cdc\usbd_cdc.h \
@@ -31,12 +31,12 @@ h750/dap_uart_bridge.o: ..\USER\src\dap_uart_bridge.c \
   ..\Drivers\CMSIS\Include\cmsis_version.h \
   ..\Drivers\CMSIS\Include\cmsis_compiler.h \
   ..\Drivers\CMSIS\Include\cmsis_armclang.h \
-  C:\KeilARM\ARM\ARMCLANG\Bin\..\include\arm_compat.h \
-  C:\KeilARM\ARM\ARMCLANG\Bin\..\include\arm_acle.h \
+  C:\Keil_v5\ARM\ARMCLANG\Bin\..\include\arm_compat.h \
+  C:\Keil_v5\ARM\ARMCLANG\Bin\..\include\arm_acle.h \
   ..\Drivers\CMSIS\Include\mpu_armv7.h \
   ..\Drivers\CMSIS\Device\ST\STM32H7xx\Include\system_stm32h7xx.h \
   ..\Drivers\STM32H7xx_HAL_Driver\Inc\Legacy\stm32_hal_legacy.h \
-  C:\KeilARM\ARM\ARMCLANG\Bin\..\include\math.h \
+  C:\Keil_v5\ARM\ARMCLANG\Bin\..\include\math.h \
   ..\Drivers\STM32H7xx_HAL_Driver\Inc\stm32h7xx_hal_rcc_ex.h \
   ..\Drivers\STM32H7xx_HAL_Driver\Inc\stm32h7xx_hal_gpio.h \
   ..\Drivers\STM32H7xx_HAL_Driver\Inc\stm32h7xx_hal_gpio_ex.h \

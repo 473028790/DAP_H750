@@ -252,7 +252,6 @@ void LCD_Task(void const * argument)
 }
 
 /* USER CODE BEGIN Header_DAP_Task */
-
 /**
 * @brief Function implementing the Dap_Task thread.
 * @param argument: Not used
@@ -262,19 +261,23 @@ void LCD_Task(void const * argument)
 void DAP_Task(void const * argument)
 {
   /* USER CODE BEGIN DAP_Task */
+  WS28xx.SetPixelBreath(0, 0, 255, 0, 15, 100, 600, 600, 300, 200);
+  WS28xx.SetPixelBreath(1, 0, 255, 0, 15, 100, 600, 600, 300, 200);
+//  WS28xx.SetPixelStatic(1, 0, 50, 0);
+  WS28xx.show();
 
   /* Infinite loop */
   for(;;)
   {
-    // WS28xx.SetPixelColor_RGB(0, 50, 0, 0); 
-    // WS28xx.SetPixelColor_RGB(1, 250, 0, 0);
-    // // 发送数据 (关键！设置完颜色必须调用show才会生效)
-
-    // WS28xx.show();
-      
+    WS28xx.Process();
     Buzzer_Process();
     osDelay(20);
+      // 发送数据 (关键！设置完颜色必须调用show才会生效)
+
   }
+
+      
+
   /* USER CODE END DAP_Task */
 }
 
@@ -313,7 +316,7 @@ void UTIL_Task(void const * argument)
   /* Infinite loop */
   for(;;)
   {
-    FDCAN_Test_Loop();
+//    FDCAN_Test_Loop();
     User_Pwm_Task();
 //		HAL_UART_Transmit(&huart6, (uint8_t *)"1", 1, 0xFFFF);
 //   HAL_UART_Transmit(&huart1, (uint8_t *)"1", 1, 0xFFFF);
